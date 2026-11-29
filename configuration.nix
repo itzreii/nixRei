@@ -20,6 +20,7 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.configurationLimit = 8;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.plymouth = {
@@ -29,11 +30,6 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  # networking.hostName = "think"; # Define your hostname.
-
-  # Configure network connections interactively with nmcli or nmtui.
-  # networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/Caracas";
@@ -52,7 +48,7 @@
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
-  
+
   services.displayManager.plasma-login-manager.enable = true;
   services.desktopManager.plasma6.enable = true;
 
@@ -61,7 +57,12 @@
     enable = true;
     ppdSupport = true;
   };
-  
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -135,4 +136,3 @@
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }
-
