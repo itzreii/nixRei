@@ -1,6 +1,6 @@
 {
   description = "nixRei configuration";
-  
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
@@ -11,8 +11,8 @@
         system = "x86_64-linux";
 	modules = [
 	  ./configuration.nix
-          ./hardware-configuration.nix
-          ./thermal.nix
+    ./hardware-configuration.nix
+    ./thermal.nix
 	  ./networking.nix
 	  ./zram.nix
 	  ./user.nix
