@@ -22,9 +22,11 @@
     git.enable = true;
     # firefox.enable = true;
     kde-pim.enable = false;
+    direnv.enable = true;
+    direnv.nix-direnv = true;
   };
 
-  services.flatpak.enable = true; 
+  services.flatpak.enable = true;
 
   fonts.packages = with pkgs; [
     nerd-fonts.ubuntu-mono
