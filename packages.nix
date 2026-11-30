@@ -18,6 +18,8 @@
     kdePackages.ksshaskpass
   ];
 
+  services.xserver.excludePackages = [ pkgs.xterm ];
+
   programs = {
     git.enable = true;
     # firefox.enable = true;
